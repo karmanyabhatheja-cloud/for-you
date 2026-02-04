@@ -1,0 +1,217 @@
+/* Global Styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  overflow: hidden;
+  /* Prevent scrollbars from moving elements */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 100vh;
+  position: relative;
+}
+
+/* Background Animation */
+.background-hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 100%);
+}
+
+.heart {
+  position: absolute;
+  bottom: -10vh;
+  background-color: rgba(255, 255, 255, 0.6);
+  display: inline-block;
+  height: 30px;
+  width: 30px;
+  margin: 0 10px;
+  border-radius: 50%;
+  animation: float 6s infinite linear;
+  clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 50% 80%, 18% 100%, 0% 38%);
+}
+
+.heart:nth-child(1) {
+  left: 10%;
+  animation-duration: 8s;
+  opacity: 0.5;
+}
+
+.heart:nth-child(2) {
+  left: 20%;
+  animation-duration: 5s;
+  opacity: 0.4;
+}
+
+.heart:nth-child(3) {
+  left: 30%;
+  animation-duration: 12s;
+  opacity: 0.6;
+}
+
+.heart:nth-child(4) {
+  left: 40%;
+  animation-duration: 7s;
+  opacity: 0.3;
+}
+
+.heart:nth-child(5) {
+  left: 50%;
+  animation-duration: 9s;
+  opacity: 0.5;
+}
+
+.heart:nth-child(6) {
+  left: 60%;
+  animation-duration: 6s;
+  opacity: 0.4;
+}
+
+.heart:nth-child(7) {
+  left: 70%;
+  animation-duration: 10s;
+  opacity: 0.6;
+}
+
+.heart:nth-child(8) {
+  left: 80%;
+  animation-duration: 8s;
+  opacity: 0.3;
+}
+
+.heart:nth-child(9) {
+  left: 90%;
+  animation-duration: 11s;
+  opacity: 0.5;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Card Container */
+.container {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-5px);
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+p {
+  color: #555;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  min-height: 60px;
+  /* Space for buttons */
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-yes {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.btn-yes:hover {
+  background-color: #45a049;
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(76, 175, 80, 0.3);
+}
+
+.btn-no {
+  background-color: #ef4444;
+  color: white;
+  position: relative;
+  /* Allows absolute positioning when moving */
+  transition: top 0.2s, left 0.2s, background-color 0.3s;
+}
+
+.btn-no.moving {
+  position: absolute;
+}
+
+.btn-no:hover {
+  background-color: #dc2626;
+}
+
+/* Success Message */
+.success-message {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cute-gif {
+  max-width: 200px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
